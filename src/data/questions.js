@@ -36,7 +36,7 @@ export const QUESTIONS = [
     isAnalysis: false,
     prompt:
       'Susun huruf berikut menjadi satu kata yang menggambarkan sikap perawat dalam menyampaikan informasi sesuai fakta.',
-    letters: ['J', 'U', 'J', 'U', 'R'],
+    letters: ['U', 'J', 'J', 'R', 'U'],
     answerKeyText: 'JUJUR.',
     principles: ['Veracity'],
     clue: 'Sikap ini merupakan inti dari prinsip Veracity (menyampaikan kebenaran kepada pasien).',
