@@ -60,22 +60,22 @@ function RoomFloorCard({
           onSelectRoom(lvl.id);
         }
       }}
-      className={`rounded-[20px] p-2.5 flex flex-col justify-between gap-3 transition-all ${cardBg} ${
+      className={`rounded-[16px] sm:rounded-[20px] p-2 sm:p-2.5 flex flex-col justify-between gap-2.5 sm:gap-3 transition-all ${cardBg} ${
         unlocked ? 'cursor-pointer' : 'cursor-not-allowed'
       }`}
     >
       {/* Room Nameplate */}
-      <div className={`rounded-[11px] px-3 py-2.5 text-center ${headerBg}`}>
-        <p className="font-game font-black text-[#fffbe5] text-sm sm:text-[17px] leading-snug truncate">
+      <div className={`rounded-[10px] sm:rounded-[11px] px-2.5 sm:px-3 py-2 sm:py-2.5 text-center ${headerBg}`}>
+        <p className="font-game font-black text-[#fffbe5] text-[13px] sm:text-[17px] leading-snug">
           {lvl.id}. {lvl.roomName}
         </p>
       </div>
 
       {/* Illustrated 2D Furniture Interior Footprint (Bed + Desk) */}
-      <div className="px-2 py-1 flex items-center justify-between gap-3">
+      <div className="px-1.5 sm:px-2 py-0.5 sm:py-1 flex items-center justify-between gap-2.5 sm:gap-3">
         {/* Patient Bed Top-Down Illustration */}
         <div
-          className={`w-[44%] h-[58px] rounded-[7px] border-2 p-1.5 flex items-center gap-1.5 ${
+          className={`w-[44%] h-[46px] sm:h-[58px] rounded-[7px] border-2 p-1 sm:p-1.5 flex items-center gap-1 sm:gap-1.5 ${
             !unlocked
               ? 'bg-[#f9f8e8] border-[#9ca995]'
               : 'bg-[#f9f8e8] border-[#607d5e]'
@@ -95,7 +95,7 @@ function RoomFloorCard({
 
         {/* Desk / Counter Illustration */}
         <div
-          className={`w-[48%] h-[44px] rounded-[8px] border-2 flex items-center justify-center ${
+          className={`w-[48%] h-[36px] sm:h-[44px] rounded-[8px] border-2 flex items-center justify-center ${
             !unlocked
               ? 'bg-[#b7c6b2] border-[#8b9d7e]'
               : 'bg-[#aad4bc] border-[#8b9d7e]'
@@ -124,8 +124,8 @@ function RoomFloorCard({
       )}
 
       {/* Question Number Markers + Room Status Pill */}
-      <div className="px-1.5 pb-1 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 flex-wrap">
+      <div className="px-1 sm:px-1.5 pb-1 flex items-center justify-between gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
           {lvl.questionIds.map((qId, idx) => {
             const qDone = completedQuestions.includes(qId);
             const isNextOpen = unlocked && qId === firstPendingQId;
@@ -172,7 +172,7 @@ function RoomFloorCard({
                     ? `Buka Tantangan #${qId}`
                     : 'Selesaikan tantangan sebelumnya'
                 }
-                className={`w-[32px] h-[32px] sm:w-[34px] sm:h-[34px] rounded-full border-2 font-game font-black text-xs sm:text-sm flex items-center justify-center transition ${circleStyle}`}
+                className={`w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full border-2 font-game font-black text-[12px] sm:text-sm flex items-center justify-center transition ${circleStyle}`}
               >
                 {qId}
               </button>
@@ -181,7 +181,7 @@ function RoomFloorCard({
         </div>
 
         <span
-          className={`px-3 py-1.5 rounded-[10px] font-game font-black text-xs sm:text-[13px] shrink-0 ${
+          className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-[9px] sm:rounded-[10px] font-game font-black text-[11px] sm:text-[13px] shrink-0 ${
             !unlocked
               ? 'bg-[#c3cebd] text-[#60735b]'
               : completed
@@ -256,68 +256,70 @@ export function HospitalEnvironment({
         className="fixed inset-0 bg-[#1e5234]/20 pointer-events-none"
       />
 
-      <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-6 animate-fade-slide">
-        {/* Top Bar matching Figma 03 · Peta Rumah Sakit Sejahtera */}
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={onBackToHome}
-            className="relative inline-flex items-center justify-center gap-2 bg-[#eaf8da] hover:bg-[#f2fce6] active:translate-y-[2px] active:shadow-[0_4px_0_0_rgba(52,106,80,0.6)] border-4 border-[#32634c] rounded-[18px] shadow-[0_7px_0_0_rgba(52,106,80,0.6)] px-5 sm:px-7 py-2.5 transition cursor-pointer overflow-hidden"
-          >
-            <span
-              aria-hidden="true"
-              className="block absolute top-[3px] left-[8px] right-[8px] h-[4px] rounded-[2px] bg-[#fcfff4]"
-            />
-            <Home className="relative w-5 h-5 text-[#27553f] stroke-[2.6]" />
-            <span className="relative font-game font-black text-[#27553f] text-base sm:text-[21px] tracking-wide">
-              BERANDA
-            </span>
-          </button>
+      <div className="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 pt-3.5 sm:pt-7 space-y-4 sm:space-y-6 animate-fade-slide">
+        {/* Top Bar matching Figma 03 · Peta Rumah Sakit Sejahtera (Clean 2-row on mobile, 3-zone on md+) */}
+        <header className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex items-center justify-between gap-2 md:contents">
+            <button
+              type="button"
+              onClick={onBackToHome}
+              className="md:order-1 relative inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#eaf8da] hover:bg-[#f2fce6] active:translate-y-[2px] active:shadow-[0_4px_0_0_rgba(52,106,80,0.6)] border-[3px] sm:border-4 border-[#32634c] rounded-[14px] sm:rounded-[18px] shadow-[0_5px_0_0_rgba(52,106,80,0.6)] sm:shadow-[0_7px_0_0_rgba(52,106,80,0.6)] px-3.5 sm:px-7 py-2 sm:py-2.5 transition cursor-pointer overflow-hidden shrink-0"
+            >
+              <span
+                aria-hidden="true"
+                className="block absolute top-[3px] left-[6px] sm:left-[8px] right-[6px] sm:right-[8px] h-[3px] sm:h-[4px] rounded-[2px] bg-[#fcfff4]"
+              />
+              <Home className="relative w-4 h-4 sm:w-5 sm:h-5 text-[#27553f] stroke-[2.6]" />
+              <span className="relative font-game font-black text-[#27553f] text-[13px] sm:text-[21px] tracking-wide">
+                BERANDA
+              </span>
+            </button>
+
+            {/* Right Status Cluster: X / 20 SELESAI + Mute + Reset */}
+            <div className="md:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <div className="bg-[#27715b] border-[3px] sm:border-4 border-[#114835] rounded-[13px] sm:rounded-[16px] shadow-[0_4px_0_0_rgba(21,63,44,0.6)] sm:shadow-[0_5px_0_0_rgba(21,63,44,0.6)] px-3 sm:px-6 py-1.5 sm:py-2">
+                <p className="font-game font-black text-[#fff5d4] text-[12px] sm:text-[20px] whitespace-nowrap">
+                  {completedQuestions.length} / {QUESTIONS.length} SELESAI
+                </p>
+              </div>
+
+              {onToggleMute && (
+                <button
+                  type="button"
+                  onClick={onToggleMute}
+                  className="p-2 sm:p-2.5 rounded-[12px] sm:rounded-[14px] bg-[#eaf8da] hover:bg-[#f2fce6] border-[3px] border-[#32634c] shadow-[0_3px_0_0_rgba(52,106,80,0.6)] sm:shadow-[0_4px_0_0_rgba(52,106,80,0.6)] text-[#27553f] transition cursor-pointer"
+                  title={isMuted ? 'Aktifkan Efek Suara' : 'Matikan Efek Suara'}
+                  aria-label={isMuted ? 'Aktifkan Efek Suara' : 'Matikan Efek Suara'}
+                >
+                  {isMuted ? <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" /> : <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />}
+                </button>
+              )}
+
+              {onResetGame && (
+                <button
+                  type="button"
+                  onClick={onResetGame}
+                  className="p-2 sm:p-2.5 rounded-[12px] sm:rounded-[14px] bg-[#fff3ce] hover:bg-[#ffe9aa] border-[3px] border-[#c58d43] shadow-[0_3px_0_0_rgba(155,108,44,0.5)] sm:shadow-[0_4px_0_0_rgba(155,108,44,0.5)] text-[#744014] transition cursor-pointer"
+                  title="Mulai Ulang Permainan"
+                  aria-label="Mulai Ulang Permainan"
+                >
+                  <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5" />
+                </button>
+              )}
+            </div>
+          </div>
 
           {/* Wooden Title Banner: PETA RUMAH SAKIT */}
-          <div className="relative flex-1 min-w-[260px] max-w-[680px] mx-auto rounded-[26px] border-[5px] sm:border-[6px] border-[#78401d] shadow-[0_7px_0_0_rgba(105,67,29,0.6)] overflow-hidden py-2.5 sm:py-3.5 px-6 text-center">
+          <div className="md:order-2 relative w-full md:flex-1 md:max-w-[680px] mx-auto rounded-[18px] sm:rounded-[26px] border-4 sm:border-[6px] border-[#78401d] shadow-[0_5px_0_0_rgba(105,67,29,0.6)] sm:shadow-[0_7px_0_0_rgba(105,67,29,0.6)] overflow-hidden py-2 sm:py-3.5 px-4 sm:px-6 text-center">
             <img
               src={papanKayu}
               alt=""
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             />
-            <h1 className="relative z-10 font-game font-black text-[#fff4d8] text-xl sm:text-3xl lg:text-[36px] tracking-wide drop-shadow-[0_2px_2px_rgba(72,35,12,0.75)]">
+            <h1 className="relative z-10 font-game font-black text-[#fff4d8] text-[18px] sm:text-3xl lg:text-[36px] tracking-wide drop-shadow-[0_2px_2px_rgba(72,35,12,0.75)]">
               PETA RUMAH SAKIT
             </h1>
-          </div>
-
-          {/* Right Status Cluster: X / 20 SELESAI + Mute + Reset */}
-          <div className="flex items-center gap-2 ml-auto sm:ml-0">
-            <div className="bg-[#27715b] border-4 border-[#114835] rounded-[16px] shadow-[0_5px_0_0_rgba(21,63,44,0.6)] px-4 sm:px-6 py-2">
-              <p className="font-game font-black text-[#fff5d4] text-sm sm:text-[20px] whitespace-nowrap">
-                {completedQuestions.length} / {QUESTIONS.length} SELESAI
-              </p>
-            </div>
-
-            {onToggleMute && (
-              <button
-                type="button"
-                onClick={onToggleMute}
-                className="p-2.5 rounded-[14px] bg-[#eaf8da] hover:bg-[#f2fce6] border-3 border-[#32634c] shadow-[0_4px_0_0_rgba(52,106,80,0.6)] text-[#27553f] transition cursor-pointer"
-                title={isMuted ? 'Aktifkan Efek Suara' : 'Matikan Efek Suara'}
-                aria-label={isMuted ? 'Aktifkan Efek Suara' : 'Matikan Efek Suara'}
-              >
-                {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-              </button>
-            )}
-
-            {onResetGame && (
-              <button
-                type="button"
-                onClick={onResetGame}
-                className="p-2.5 rounded-[14px] bg-[#fff3ce] hover:bg-[#ffe9aa] border-3 border-[#c58d43] shadow-[0_4px_0_0_rgba(155,108,44,0.5)] text-[#744014] transition cursor-pointer"
-                title="Mulai Ulang Permainan"
-                aria-label="Mulai Ulang Permainan"
-              >
-                <RotateCcw className="w-5 h-5" />
-              </button>
-            )}
           </div>
         </header>
 
@@ -351,7 +353,7 @@ export function HospitalEnvironment({
         )}
 
         {/* Wooden-Framed 5-Room Hospital Floor Map */}
-        <section className="relative rounded-[28px] border-[5px] sm:border-[6px] border-[#78401d] shadow-[0_7px_0_0_rgba(105,67,29,0.6)] p-2.5 sm:p-3.5 overflow-hidden">
+        <section className="relative rounded-[20px] sm:rounded-[28px] border-4 sm:border-[6px] border-[#78401d] shadow-[0_6px_0_0_rgba(105,67,29,0.6)] sm:shadow-[0_7px_0_0_rgba(105,67,29,0.6)] p-2 sm:p-3.5 overflow-hidden">
           <img
             src={papanKayu}
             alt=""
@@ -359,9 +361,9 @@ export function HospitalEnvironment({
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           />
 
-          <div className="relative z-10 bg-[#fff2cc] rounded-[19px] p-4 sm:p-6 space-y-4">
+          <div className="relative z-10 bg-[#fff2cc] rounded-[14px] sm:rounded-[19px] p-2.5 sm:p-6 space-y-3 sm:space-y-4">
             {/* Top 3 Rooms: Levels 1, 2, 3 */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
               {topRooms.map((lvl) => {
                 const unlocked = lvl.id <= unlockedLevel;
                 const completed = isLevelCompleted(lvl);
@@ -406,7 +408,7 @@ export function HospitalEnvironment({
             </div>
 
             {/* Bottom 2 Rooms: Levels 4 & 5 */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-[940px] mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5 w-full max-w-[940px] mx-auto">
               {bottomRooms.map((lvl) => {
                 const unlocked = lvl.id <= unlockedLevel;
                 const completed = isLevelCompleted(lvl);
@@ -441,8 +443,8 @@ export function HospitalEnvironment({
 
         {/* Bottom Map Hint Pill (matches Figma 10:165) */}
         <div className="flex justify-center">
-          <div className="w-full max-w-[1012px] bg-[#fff1c8] border-[3px] border-[#926333] rounded-[18px] px-6 py-3 text-center">
-            <p className="font-game font-bold text-[#62472b] text-sm sm:text-[19px]">
+          <div className="w-full max-w-[1012px] bg-[#fff1c8] border-[3px] border-[#926333] rounded-[14px] sm:rounded-[18px] px-4 sm:px-6 py-2.5 sm:py-3 text-center">
+            <p className="font-game font-bold text-[#62472b] text-[13px] sm:text-[19px] leading-snug">
               {bottomHint}
             </p>
           </div>
@@ -450,25 +452,25 @@ export function HospitalEnvironment({
 
         {/* Selected Room Detail, Interactive Objects & Challenges Panel */}
         <section
-          className="bg-[#fff8e4] rounded-[24px] border-4 border-[#3d7955] shadow-[0_6px_0_0_rgba(52,106,80,0.45)] overflow-hidden"
+          className="bg-[#fff8e4] rounded-[20px] sm:rounded-[24px] border-[3px] sm:border-4 border-[#3d7955] shadow-[0_5px_0_0_rgba(52,106,80,0.45)] sm:shadow-[0_6px_0_0_rgba(52,106,80,0.45)] overflow-hidden"
         >
-          <div className="p-5 sm:p-6 bg-[#fff2ce] border-b-2 border-[#c58d43]/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-4 sm:p-6 bg-[#fff2ce] border-b-2 border-[#c58d43]/40 flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-black px-3 py-1 rounded-lg bg-[#27715b] text-[#fff5d4]">
+                <span className="text-[11px] sm:text-xs font-black px-2.5 sm:px-3 py-1 rounded-lg bg-[#27715b] text-[#fff5d4]">
                   {activeLevel.code} • Tingkat {activeLevel.difficulty}
                 </span>
                 {isLevelCompleted(activeLevel) && (
-                  <span className="inline-flex items-center gap-1 text-xs font-black px-3 py-1 rounded-lg bg-[#ffd35c] text-[#744014] border-2 border-[#a76020]">
+                  <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-black px-2.5 sm:px-3 py-1 rounded-lg bg-[#ffd35c] text-[#744014] border-2 border-[#a76020]">
                     <Award className="w-3.5 h-3.5" />
                     Lencana: {activeLevel.badge.name}
                   </span>
                 )}
               </div>
-              <h2 className="font-game text-2xl font-black text-[#27553f]">
+              <h2 className="font-game text-xl sm:text-2xl font-black text-[#27553f]">
                 {activeLevel.roomName}
               </h2>
-              <p className="text-sm font-bold text-[#5c4027] max-w-2xl">
+              <p className="text-[13px] sm:text-sm font-bold text-[#5c4027] max-w-2xl leading-relaxed">
                 {activeLevel.description}
               </p>
             </div>
@@ -476,7 +478,7 @@ export function HospitalEnvironment({
             <button
               type="button"
               onClick={() => onSelectQuestion(nextAvailableQuestionId)}
-              className="relative shrink-0 flex items-center justify-center gap-2 px-6 py-3.5 rounded-[18px] bg-[#ffd35c] hover:bg-[#ffda73] active:translate-y-[2px] border-4 border-[#a76020] shadow-[0_6px_0_0_rgba(155,89,30,0.6)] text-[#744014] font-game font-black text-sm sm:text-base transition cursor-pointer overflow-hidden"
+              className="relative w-full md:w-auto shrink-0 flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-[15px] sm:rounded-[18px] bg-[#ffd35c] hover:bg-[#ffda73] active:translate-y-[2px] border-[3px] sm:border-4 border-[#a76020] shadow-[0_5px_0_0_rgba(155,89,30,0.6)] sm:shadow-[0_6px_0_0_rgba(155,89,30,0.6)] text-[#744014] font-game font-black text-[14px] sm:text-base transition cursor-pointer overflow-hidden"
             >
               <span
                 aria-hidden="true"
@@ -491,7 +493,7 @@ export function HospitalEnvironment({
             </button>
           </div>
 
-          <div className="p-5 sm:p-6 space-y-5">
+          <div className="p-3.5 sm:p-6 space-y-4 sm:space-y-5">
             {/* Interactive Room Objects Scene */}
             <InteractiveRoomScene
               roomId={activeLevel.roomId}
@@ -501,7 +503,7 @@ export function HospitalEnvironment({
             />
 
             {/* Challenge List */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
               {activeLevel.questionIds.map((qId, idx) => {
                 const q = getQuestionById(qId);
                 const done = completedQuestions.includes(qId);

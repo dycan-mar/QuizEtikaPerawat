@@ -152,8 +152,43 @@ export function ChallengeScreen({
     'identify_principle_reason',
   ].includes(question.mechanic);
 
+  const companionBubble = (
+    <>
+      {showClue ? (
+        <div className="space-y-1 animate-fade-slide">
+          <p className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#27715b]">
+            Petunjuk Perawat Nadia
+          </p>
+          <p className="font-game font-extrabold text-[#365a3c] text-[13px] sm:text-base leading-snug">
+            {question.clue}
+          </p>
+        </div>
+      ) : (
+        <p className="font-game font-extrabold text-[#365a3c] text-[13px] sm:text-[18px] leading-[1.32]">
+          {question.isAnalysis
+            ? '“Analisis alasan dan prinsip etik dengan cermat, ya!”'
+            : '“Jangan terburu-buru. Pikirkan hak pasien sebelum memilih, ya!”'}
+        </p>
+      )}
+
+      <button
+        type="button"
+        onClick={() => {
+          const nextShow = !showClue;
+          if (nextShow) SoundManager.clueCollect();
+          else SoundManager.click();
+          setShowClue(nextShow);
+        }}
+        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ffd35c] hover:bg-[#ffda73] border-2 border-[#a76020] text-[#744014] font-game font-black text-xs transition cursor-pointer"
+      >
+        <Lightbulb className="w-3.5 h-3.5" />
+        <span>{showClue ? 'Tutup Petunjuk' : 'Buka Petunjuk'}</span>
+      </button>
+    </>
+  );
+
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden font-game pb-8">
+    <div className="relative min-h-screen w-full overflow-x-hidden font-game pb-6 sm:pb-8">
       {/* Full-bleed Illustrated Hospital Interior Background */}
       <img
         src={pengarahanBg}
@@ -168,104 +203,106 @@ export function ChallengeScreen({
         }`}
       />
 
-      <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-5 animate-fade-slide">
-        {/* Top Bar matching Figma 04 · Tantangan etika */}
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            {onBackToHome && (
+      <div className="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 pt-3.5 sm:pt-7 space-y-3.5 sm:space-y-5 animate-fade-slide">
+        {/* Top Bar matching Figma 04 · Tantangan etika (2-row on mobile, 3-zone on md+) */}
+        <header className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex items-center justify-between gap-2 md:contents">
+            <div className="md:order-1 flex items-center gap-1.5 sm:gap-2">
+              {onBackToHome && (
+                <button
+                  type="button"
+                  onClick={onBackToHome}
+                  className="relative inline-flex items-center justify-center gap-1.5 bg-[#eaf8da] hover:bg-[#f2fce6] active:translate-y-[2px] border-[3px] sm:border-4 border-[#32634c] rounded-[14px] sm:rounded-[18px] shadow-[0_4px_0_0_rgba(52,106,80,0.6)] sm:shadow-[0_6px_0_0_rgba(52,106,80,0.6)] px-3 sm:px-6 py-1.5 sm:py-2 transition cursor-pointer overflow-hidden"
+                  title="Kembali ke Beranda"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="block absolute top-[2px] sm:top-[3px] left-[6px] sm:left-[8px] right-[6px] sm:right-[8px] h-[3px] sm:h-[4px] rounded-[2px] bg-[#fcfff4]"
+                  />
+                  <Home className="relative w-4 h-4 sm:w-5 sm:h-5 text-[#27553f] stroke-[2.6]" />
+                  <span className="relative font-game font-black text-[#27553f] text-[12px] sm:text-[19px]">
+                    BERANDA
+                  </span>
+                </button>
+              )}
+
               <button
                 type="button"
-                onClick={onBackToHome}
-                className="relative inline-flex items-center justify-center gap-2 bg-[#eaf8da] hover:bg-[#f2fce6] active:translate-y-[2px] border-4 border-[#32634c] rounded-[18px] shadow-[0_6px_0_0_rgba(52,106,80,0.6)] px-4 sm:px-6 py-2 transition cursor-pointer overflow-hidden"
-                title="Kembali ke Beranda"
+                onClick={onBackToMap}
+                className="relative inline-flex items-center justify-center gap-1 sm:gap-1.5 bg-[#fff3ce] hover:bg-[#ffe9aa] active:translate-y-[2px] border-[3px] sm:border-4 border-[#a36b2d] rounded-[14px] sm:rounded-[18px] shadow-[0_4px_0_0_rgba(115,71,29,0.55)] sm:shadow-[0_6px_0_0_rgba(115,71,29,0.55)] px-3 sm:px-5 py-1.5 sm:py-2 transition cursor-pointer overflow-hidden"
+                title="Kembali ke Peta Rumah Sakit"
               >
                 <span
                   aria-hidden="true"
-                  className="block absolute top-[3px] left-[8px] right-[8px] h-[4px] rounded-[2px] bg-[#fcfff4]"
+                  className="block absolute top-[2px] sm:top-[3px] left-[6px] sm:left-[8px] right-[6px] sm:right-[8px] h-[3px] sm:h-[4px] rounded-[2px] bg-[#fffbe9]"
                 />
-                <Home className="relative w-4 h-4 sm:w-5 sm:h-5 text-[#27553f] stroke-[2.6]" />
-                <span className="relative font-game font-black text-[#27553f] text-sm sm:text-[19px]">
-                  BERANDA
+                <ArrowLeft className="relative w-4 h-4 text-[#654729] stroke-[2.8]" />
+                <span className="relative font-game font-black text-[#654729] text-[12px] sm:text-[18px]">
+                  PETA
                 </span>
               </button>
-            )}
+            </div>
 
-            <button
-              type="button"
-              onClick={onBackToMap}
-              className="relative inline-flex items-center justify-center gap-1.5 bg-[#fff3ce] hover:bg-[#ffe9aa] active:translate-y-[2px] border-4 border-[#a36b2d] rounded-[18px] shadow-[0_6px_0_0_rgba(115,71,29,0.55)] px-4 sm:px-5 py-2 transition cursor-pointer overflow-hidden"
-              title="Kembali ke Peta Rumah Sakit"
-            >
-              <span
-                aria-hidden="true"
-                className="block absolute top-[3px] left-[8px] right-[8px] h-[4px] rounded-[2px] bg-[#fffbe9]"
-              />
-              <ArrowLeft className="relative w-4 h-4 text-[#654729] stroke-[2.8]" />
-              <span className="relative font-game font-black text-[#654729] text-sm sm:text-[18px]">
-                PETA
-              </span>
-            </button>
+            {/* XP Score + Mute Toggle */}
+            <div className="md:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <div className="bg-[#27715b] border-[3px] sm:border-4 border-[#114835] rounded-[13px] sm:rounded-[16px] shadow-[0_4px_0_0_rgba(21,63,44,0.6)] sm:shadow-[0_5px_0_0_rgba(21,63,44,0.6)] px-3 sm:px-6 py-1.5 sm:py-2">
+                <p className="font-game font-black text-[#fff5d4] text-[12px] sm:text-[20px] whitespace-nowrap">
+                  {totalScore} XP
+                </p>
+              </div>
+
+              {onToggleMute && (
+                <button
+                  type="button"
+                  onClick={onToggleMute}
+                  className="p-2 sm:p-2.5 rounded-[12px] sm:rounded-[14px] bg-[#eaf8da] hover:bg-[#f2fce6] border-[3px] border-[#32634c] shadow-[0_3px_0_0_rgba(52,106,80,0.6)] sm:shadow-[0_4px_0_0_rgba(52,106,80,0.6)] text-[#27553f] transition cursor-pointer"
+                  title={isMuted ? 'Aktifkan Efek Suara' : 'Matikan Efek Suara'}
+                  aria-label={isMuted ? 'Aktifkan Efek Suara' : 'Matikan Efek Suara'}
+                >
+                  {isMuted ? <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" /> : <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />}
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Room Title Pill */}
           <div
-            className={`flex-1 min-w-[220px] max-w-[620px] mx-auto rounded-[16px] border-4 px-5 py-2 text-center shadow-[0_5px_0_0_rgba(21,63,44,0.6)] ${
+            className={`md:order-2 w-full md:flex-1 md:max-w-[620px] mx-auto rounded-[14px] sm:rounded-[16px] border-[3px] sm:border-4 px-4 sm:px-5 py-1.5 sm:py-2 text-center shadow-[0_4px_0_0_rgba(21,63,44,0.6)] sm:shadow-[0_5px_0_0_rgba(21,63,44,0.6)] ${
               isFinalBoss
                 ? 'bg-[#1D303A] border-[#E9B949]'
                 : 'bg-[#27715b] border-[#114835]'
             }`}
           >
             <p
-              className={`font-game font-black text-sm sm:text-[21px] tracking-wide truncate ${
+              className={`font-game font-black text-[13px] sm:text-[21px] tracking-wide leading-snug ${
                 isFinalBoss ? 'text-[#ffd35c]' : 'text-[#fff5d4]'
               }`}
             >
               {levelInfo?.roomName?.toUpperCase() || 'TANTANGAN ETIKA'}
             </p>
           </div>
-
-          {/* XP Score + Mute Toggle */}
-          <div className="flex items-center gap-2 ml-auto sm:ml-0">
-            <div className="bg-[#27715b] border-4 border-[#114835] rounded-[16px] shadow-[0_5px_0_0_rgba(21,63,44,0.6)] px-4 sm:px-6 py-2">
-              <p className="font-game font-black text-[#fff5d4] text-sm sm:text-[20px] whitespace-nowrap">
-                {totalScore} XP
-              </p>
-            </div>
-
-            {onToggleMute && (
-              <button
-                type="button"
-                onClick={onToggleMute}
-                className="p-2.5 rounded-[14px] bg-[#eaf8da] hover:bg-[#f2fce6] border-3 border-[#32634c] shadow-[0_4px_0_0_rgba(52,106,80,0.6)] text-[#27553f] transition cursor-pointer"
-                title={isMuted ? 'Aktifkan Efek Suara' : 'Matikan Efek Suara'}
-                aria-label={isMuted ? 'Aktifkan Efek Suara' : 'Matikan Efek Suara'}
-              >
-                {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-              </button>
-            )}
-          </div>
         </header>
 
         {/* Wooden Question Progress Bar (SOAL 1 2 3 4 5) */}
         <div className="flex justify-center">
-          <div className="relative inline-flex items-center gap-3 sm:gap-5 rounded-[28px] border-[5px] border-[#78401d] shadow-[0_6px_0_0_rgba(105,67,29,0.6)] px-5 sm:px-7 py-2 overflow-hidden">
+          <div className="relative inline-flex items-center justify-center gap-2.5 sm:gap-5 rounded-[22px] sm:rounded-[28px] border-4 sm:border-[5px] border-[#78401d] shadow-[0_5px_0_0_rgba(105,67,29,0.6)] sm:shadow-[0_6px_0_0_rgba(105,67,29,0.6)] px-4 sm:px-7 py-1.5 sm:py-2 overflow-hidden max-w-full">
             <img
               src={papanKayu}
               alt=""
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             />
-            <span className="relative z-10 font-game font-black text-[#fff4d8] text-sm sm:text-[17px] tracking-wide">
+            <span className="relative z-10 font-game font-black text-[#fff4d8] text-[12px] sm:text-[17px] tracking-wide">
               SOAL
             </span>
-            <div className="relative z-10 flex items-center gap-2 sm:gap-3">
+            <div className="relative z-10 flex items-center gap-1.5 sm:gap-3">
               {levelQuestionIds.map((qId) => {
                 const isCurrent = qId === question.id;
                 const isDone = completedQuestions.includes(qId);
                 return (
                   <div
                     key={qId}
-                    className={`w-[34px] h-[34px] sm:w-[39px] sm:h-[39px] rounded-full border-[3px] font-game font-black text-sm sm:text-[18px] flex items-center justify-center transition ${
+                    className={`w-[30px] h-[30px] sm:w-[39px] sm:h-[39px] rounded-full border-2 sm:border-[3px] font-game font-black text-[12px] sm:text-[18px] flex items-center justify-center transition ${
                       isCurrent
                         ? 'bg-[#ffd35c] border-[#8b592c] text-[#6b4527] scale-110 shadow-xs'
                         : isDone
@@ -281,63 +318,34 @@ export function ChallengeScreen({
           </div>
         </div>
 
-        {/* Main 2-Column Stage: Left Companion Mascot, Right Case Board + Answers */}
+        {/* Main 2-Column Stage: Left Companion Mascot (desktop), Right Case Board + Answers */}
         <form
           onSubmit={handleSubmit}
-          className="grid lg:grid-cols-12 gap-6 items-start"
+          className="grid lg:grid-cols-12 gap-4 sm:gap-6 items-start"
         >
-          {/* Left Column: Companion Bubble, Mascot & Badge */}
-          <aside className="lg:col-span-3 flex flex-col items-center space-y-3 order-2 lg:order-1">
+          {/* Desktop Left Column: Companion Bubble, Mascot & Badge */}
+          <aside className="hidden lg:flex lg:col-span-3 flex-col items-center space-y-3">
             <div className="w-full max-w-[320px] bg-[#fff3d1] border-4 border-[#587d4f] rounded-[24px] shadow-[0_5px_0_0_rgba(55,99,66,0.6)] p-4 sm:p-5 text-center space-y-3">
-              {showClue ? (
-                <div className="space-y-1.5 animate-fade-slide">
-                  <p className="text-xs font-black uppercase tracking-wider text-[#27715b]">
-                    Petunjuk Perawat Nadia
-                  </p>
-                  <p className="font-game font-extrabold text-[#365a3c] text-sm sm:text-base leading-snug">
-                    {question.clue}
-                  </p>
-                </div>
-              ) : (
-                <p className="font-game font-extrabold text-[#365a3c] text-base sm:text-[19px] leading-[1.3]">
-                  {question.isAnalysis
-                    ? '“Analisis alasan dan prinsip etik dengan cermat, ya!”'
-                    : '“Jangan terburu-buru. Pikirkan hak pasien sebelum memilih, ya!”'}
-                </p>
-              )}
-
-              <button
-                type="button"
-                onClick={() => {
-                  const nextShow = !showClue;
-                  if (nextShow) SoundManager.clueCollect();
-                  else SoundManager.click();
-                  setShowClue(nextShow);
-                }}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#ffd35c] hover:bg-[#ffda73] border-2 border-[#a76020] text-[#744014] font-game font-black text-xs transition cursor-pointer"
-              >
-                <Lightbulb className="w-3.5 h-3.5" />
-                <span>{showClue ? 'Tutup Petunjuk' : 'Buka Petunjuk'}</span>
-              </button>
+              {companionBubble}
             </div>
 
             <div className="flex flex-col items-center">
               <NurseMascot
                 variant="girl"
-                className="h-52 sm:h-64 lg:h-[360px] xl:h-[410px] w-auto drop-shadow-[0_10px_12px_rgba(20,46,26,0.28)]"
+                className="h-[360px] xl:h-[410px] w-auto drop-shadow-[0_10px_12px_rgba(20,46,26,0.28)]"
               />
               <div className="-mt-2 bg-[#27715b] border-4 border-[#114835] rounded-[16px] shadow-[0_5px_0_0_rgba(21,63,44,0.6)] px-6 py-2">
-                <p className="font-game font-black text-[#fff5d4] text-sm sm:text-[18px] tracking-wide text-center">
+                <p className="font-game font-black text-[#fff5d4] text-[18px] tracking-wide text-center">
                   PENDAMPING MISIMU
                 </p>
               </div>
             </div>
           </aside>
 
-          {/* Right Column: Wooden Case Prompt Board + Answer Mechanics */}
-          <section className="lg:col-span-9 space-y-5 order-1 lg:order-2">
+          {/* Right Column: Wooden Case Prompt Board + Mobile Companion Strip + Answer Mechanics */}
+          <section className="lg:col-span-9 space-y-3.5 sm:space-y-5">
             {/* Wooden Prompt Frame */}
-            <div className="relative rounded-[28px] border-[5px] sm:border-[6px] border-[#78401d] shadow-[0_7px_0_0_rgba(105,67,29,0.6)] p-2.5 sm:p-3 overflow-hidden">
+            <div className="relative rounded-[20px] sm:rounded-[28px] border-4 sm:border-[6px] border-[#78401d] shadow-[0_5px_0_0_rgba(105,67,29,0.6)] sm:shadow-[0_7px_0_0_rgba(105,67,29,0.6)] p-2 sm:p-3 overflow-hidden">
               <img
                 src={papanKayu}
                 alt=""
@@ -347,7 +355,7 @@ export function ChallengeScreen({
 
               {/* Inner Dark Wood Panel */}
               <div
-                className={`relative z-10 rounded-[20px] border-[3px] px-5 sm:px-9 py-6 sm:py-7 overflow-hidden ${
+                className={`relative z-10 rounded-[14px] sm:rounded-[20px] border-[3px] px-3.5 sm:px-9 py-4 sm:py-7 overflow-hidden ${
                   isFinalBoss ? 'border-[#E9B949]' : 'border-[#a45c29]'
                 }`}
               >
@@ -364,25 +372,25 @@ export function ChallengeScreen({
                   }`}
                 />
 
-                <div className="relative z-10 space-y-4 text-center">
-                  <div className="flex flex-wrap items-center justify-center gap-2">
+                <div className="relative z-10 space-y-3 sm:space-y-4 text-center">
+                  <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                     {isFinalBoss && <Crown className="w-4 h-4 text-[#ffdd86]" />}
-                    <span className="font-game font-black text-[#ffdd86] text-xs sm:text-[16px] uppercase tracking-wider">
+                    <span className="font-game font-black text-[#ffdd86] text-[11px] sm:text-[16px] uppercase tracking-wider leading-snug">
                       {isFinalBoss
                         ? 'PENILAIAN ETIK TERAKHIR • NOMOR 20'
                         : `${question.title} • ${question.mechanicLabel} • ${question.points} POIN`}
                     </span>
                   </div>
 
-                  <div className="font-game font-bold text-[#fff4d7] text-base sm:text-xl lg:text-[23px] leading-[1.4] whitespace-pre-line max-w-4xl mx-auto">
+                  <div className="font-game font-bold text-[#fff4d7] text-[15px] sm:text-xl lg:text-[23px] leading-[1.45] whitespace-pre-line max-w-4xl mx-auto">
                     {question.prompt}
                   </div>
 
                   {/* Evidence Card (#3) */}
                   {question.evidenceCard && (
-                    <div className="max-w-2xl mx-auto text-left bg-[#fdf2f2] border-2 border-[#c94a4a] rounded-xl p-3.5 flex items-start gap-3">
+                    <div className="max-w-2xl mx-auto text-left bg-[#fdf2f2] border-2 border-[#c94a4a] rounded-xl p-3 sm:p-3.5 flex items-start gap-2.5 sm:gap-3">
                       <ShieldAlert className="w-5 h-5 text-[#c94a4a] shrink-0 mt-0.5" />
-                      <div className="text-xs sm:text-sm text-[#573e26] font-bold">
+                      <div className="text-[12px] sm:text-sm text-[#573e26] font-bold">
                         <p className="font-black text-[#c94a4a]">{question.evidenceCard.header}</p>
                         <p className="mt-0.5">{question.evidenceCard.detail}</p>
                       </div>
@@ -391,7 +399,7 @@ export function ChallengeScreen({
 
                   {/* Medical Record Card (#6) */}
                   {question.medicalRecord && (
-                    <div className="max-w-2xl mx-auto text-left bg-[#fff3ce] border-2 border-[#c58d43] rounded-xl p-4 space-y-1 text-xs sm:text-sm font-bold text-[#573e26]">
+                    <div className="max-w-2xl mx-auto text-left bg-[#fff3ce] border-2 border-[#c58d43] rounded-xl p-3.5 sm:p-4 space-y-1 text-[12px] sm:text-sm font-bold text-[#573e26]">
                       <p className="font-black text-[#27715b]">
                         Lembar Catatan Obat — {question.medicalRecord.patient}
                       </p>
@@ -408,8 +416,8 @@ export function ChallengeScreen({
 
                   {/* Rubric Notice for Analysis Questions (11-20) */}
                   {question.isAnalysis && (
-                    <div className="max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 bg-[#fff3ce]/15 border border-[#ffdd86]/50 text-[#ffe9ad]">
-                      <HelpCircle className="w-4 h-4 shrink-0 text-[#ffdd86]" />
+                    <div className="max-w-3xl mx-auto rounded-xl px-3 sm:px-4 py-2 text-[11px] sm:text-sm font-bold flex items-start sm:items-center justify-center gap-2 text-left sm:text-center bg-[#fff3ce]/15 border border-[#ffdd86]/50 text-[#ffe9ad]">
+                      <HelpCircle className="w-4 h-4 shrink-0 text-[#ffdd86] mt-0.5 sm:mt-0" />
                       <span>
                         Penilaian menggunakan <strong>Rubrik Kunci Jawaban</strong>: masalah etik,
                         prinsip terkait, tindakan, dan alasan klinis.
@@ -420,13 +428,28 @@ export function ChallengeScreen({
               </div>
             </div>
 
+            {/* Compact Mobile Companion Bar (visible < lg, right above answers so Clue is always 1 tap away) */}
+            <div className="lg:hidden bg-[#fff3d1] border-[3px] border-[#587d4f] rounded-[18px] shadow-[0_4px_0_0_rgba(55,99,66,0.55)] p-3 flex items-center gap-3">
+              <div className="bg-[#e8efcb] border border-[#a8b980] rounded-xl px-2 pt-1.5 shrink-0 flex items-end justify-center">
+                <NurseMascot
+                  variant="girl"
+                  className="h-24 sm:h-28 w-auto drop-shadow-xs"
+                />
+              </div>
+              <div className="flex-1 min-w-0 text-left space-y-2">
+                {companionBubble}
+              </div>
+            </div>
+
             {/* ===== MECHANIC INPUTS ===== */}
 
             {/* Single-Choice Variants (#3, #4, #5, #7, #8) — Matches Figma A/B/C/D Cards */}
             {isSingleChoice && (
-              <div className="grid sm:grid-cols-2 gap-4">
-                {question.options.map((opt) => {
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                {question.options.map((opt, idx) => {
                   const active = selectedId === opt.id;
+                  const badgeLetter =
+                    opt.id.length <= 2 ? opt.id : String.fromCharCode(65 + idx);
                   return (
                     <button
                       type="button"
@@ -435,29 +458,29 @@ export function ChallengeScreen({
                         SoundManager.select();
                         setSelectedId(opt.id);
                       }}
-                      className={`relative text-left rounded-[20px] border-4 p-4 sm:p-5 flex items-center gap-4 transition cursor-pointer overflow-hidden ${
+                      className={`relative text-left rounded-[16px] sm:rounded-[20px] border-[3px] sm:border-4 p-3.5 sm:p-5 flex items-center gap-3 sm:gap-4 transition cursor-pointer overflow-hidden ${
                         active
-                          ? 'bg-[#eaf8da] border-[#2c7353] shadow-[0_7px_0_0_rgba(44,115,83,0.6)] -translate-y-0.5'
-                          : 'bg-[#fff0c3] hover:bg-[#fff6d6] border-[#a36b2d] shadow-[0_7px_0_0_rgba(115,71,29,0.6)]'
+                          ? 'bg-[#eaf8da] border-[#2c7353] shadow-[0_5px_0_0_rgba(44,115,83,0.6)] sm:shadow-[0_7px_0_0_rgba(44,115,83,0.6)] -translate-y-0.5'
+                          : 'bg-[#fff0c3] hover:bg-[#fff6d6] border-[#a36b2d] shadow-[0_5px_0_0_rgba(115,71,29,0.6)] sm:shadow-[0_7px_0_0_rgba(115,71,29,0.6)]'
                       }`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`block absolute top-[4px] left-[10px] right-[10px] h-[5px] rounded-[3px] ${
+                        className={`block absolute top-[3px] sm:top-[4px] left-[8px] sm:left-[10px] right-[8px] sm:right-[10px] h-[4px] sm:h-[5px] rounded-[3px] ${
                           active ? 'bg-[#fcfff4]' : 'bg-[#fffbe9]'
                         }`}
                       />
                       <span
-                        className={`w-12 h-12 sm:w-[54px] sm:h-[54px] rounded-full border-[3px] flex items-center justify-center font-game font-black text-xl sm:text-2xl shrink-0 uppercase ${
+                        className={`w-10 h-10 sm:w-[54px] sm:h-[54px] rounded-full border-[3px] flex items-center justify-center font-game font-black text-lg sm:text-2xl shrink-0 uppercase ${
                           active
                             ? 'bg-[#2c7353] border-[#114835] text-[#fff5d4]'
                             : 'bg-[#ffd367] border-[#c88b32] text-[#794921]'
                         }`}
                       >
-                        {opt.id}
+                        {badgeLetter}
                       </span>
                       <span
-                        className={`font-game font-extrabold text-sm sm:text-[18px] leading-[1.35] ${
+                        className={`font-game font-extrabold text-[14px] sm:text-[18px] leading-[1.35] min-w-0 ${
                           active ? 'text-[#27553f]' : 'text-[#654729]'
                         }`}
                       >
@@ -471,12 +494,12 @@ export function ChallengeScreen({
 
             {/* #1 Secret Word */}
             {question.mechanic === 'secret_word' && (
-              <div className="relative bg-[#fff0c3] border-4 border-[#a36b2d] rounded-[20px] shadow-[0_7px_0_0_rgba(115,71,29,0.6)] p-5 sm:p-6 space-y-4 overflow-hidden">
+              <div className="relative bg-[#fff0c3] border-[3px] sm:border-4 border-[#a36b2d] rounded-[18px] sm:rounded-[20px] shadow-[0_5px_0_0_rgba(115,71,29,0.6)] sm:shadow-[0_7px_0_0_rgba(115,71,29,0.6)] p-4 sm:p-6 space-y-3.5 sm:space-y-4 overflow-hidden">
                 <span
                   aria-hidden="true"
-                  className="block absolute top-[4px] left-[10px] right-[10px] h-[5px] rounded-[3px] bg-[#fffbe9]"
+                  className="block absolute top-[3px] sm:top-[4px] left-[8px] sm:left-[10px] right-[8px] sm:right-[10px] h-[4px] sm:h-[5px] rounded-[3px] bg-[#fffbe9]"
                 />
-                <label className="block font-game font-black text-[#654729] text-sm sm:text-base">
+                <label className="block font-game font-black text-[#654729] text-[14px] sm:text-base">
                   Masukkan kata kunci jawabanmu ({question.wordHint}):
                 </label>
                 <input
@@ -484,9 +507,9 @@ export function ChallengeScreen({
                   value={textInput}
                   onChange={(e) => setTextInput(e.target.value)}
                   placeholder="Ketik jawaban di sini..."
-                  className="w-full rounded-xl border-3 border-[#c88b32] focus:border-[#2c7353] focus:outline-none px-4 py-3 text-base sm:text-lg font-extrabold text-[#573e26] bg-[#fffbe9]"
+                  className="w-full rounded-xl border-[3px] border-[#c88b32] focus:border-[#2c7353] focus:outline-none px-3.5 sm:px-4 py-2.5 sm:py-3 text-base sm:text-lg font-extrabold text-[#573e26] bg-[#fffbe9]"
                 />
-                <div className="flex flex-wrap items-center gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
                   <span className="text-xs font-black text-[#794921]">Pilihan cepat:</span>
                   {question.quickChips.map((chip) => {
                     const isChipActive = textInput.toLowerCase() === chip.toLowerCase();
@@ -498,7 +521,7 @@ export function ChallengeScreen({
                           SoundManager.select();
                           setTextInput(chip);
                         }}
-                        className={`text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-xl border-2 cursor-pointer transition ${
+                        className={`text-xs sm:text-sm font-black px-3 sm:px-3.5 py-1.5 rounded-xl border-2 cursor-pointer transition ${
                           isChipActive
                             ? 'bg-[#2c7353] border-[#114835] text-[#fff5d4]'
                             : 'bg-[#fffbe9] hover:bg-[#ffd367]/40 text-[#654729] border-[#c88b32]'
@@ -514,16 +537,16 @@ export function ChallengeScreen({
 
             {/* #2 Arrange the Letters */}
             {question.mechanic === 'arrange_letters' && (
-              <div className="relative bg-[#fff0c3] border-4 border-[#a36b2d] rounded-[20px] shadow-[0_7px_0_0_rgba(115,71,29,0.6)] p-5 sm:p-6 space-y-5 overflow-hidden">
+              <div className="relative bg-[#fff0c3] border-[3px] sm:border-4 border-[#a36b2d] rounded-[18px] sm:rounded-[20px] shadow-[0_5px_0_0_rgba(115,71,29,0.6)] sm:shadow-[0_7px_0_0_rgba(115,71,29,0.6)] p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-hidden">
                 <span
                   aria-hidden="true"
-                  className="block absolute top-[4px] left-[10px] right-[10px] h-[5px] rounded-[3px] bg-[#fffbe9]"
+                  className="block absolute top-[3px] sm:top-[4px] left-[8px] sm:left-[10px] right-[8px] sm:right-[10px] h-[4px] sm:h-[5px] rounded-[3px] bg-[#fffbe9]"
                 />
                 <div>
-                  <p className="font-game font-black text-[#654729] text-sm sm:text-base mb-2.5 text-center">
+                  <p className="font-game font-black text-[#654729] text-[14px] sm:text-base mb-2 text-center">
                     Susunan Kata:
                   </p>
-                  <div className="flex items-center gap-2.5 min-h-[64px] p-3.5 rounded-2xl bg-[#fffbe9] border-3 border-dashed border-[#a36b2d] justify-center">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-h-[56px] sm:min-h-[64px] p-3 sm:p-3.5 rounded-2xl bg-[#fffbe9] border-[3px] border-dashed border-[#a36b2d] justify-center">
                     {question.letters.map((_, slotIdx) => {
                       const letterIdx = placedIndices[slotIdx];
                       const char = letterIdx !== undefined ? question.letters[letterIdx] : '';
@@ -537,9 +560,9 @@ export function ChallengeScreen({
                               setPlacedIndices(placedIndices.filter((_, i) => i !== slotIdx));
                             }
                           }}
-                          className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl font-game font-black text-xl sm:text-2xl flex items-center justify-center transition ${
+                          className={`w-11 h-11 sm:w-14 sm:h-14 rounded-xl font-game font-black text-lg sm:text-2xl flex items-center justify-center transition ${
                             char
-                              ? 'bg-[#2c7353] border-3 border-[#114835] text-[#fff5d4] shadow-[0_4px_0_0_rgba(17,72,53,0.5)] cursor-pointer hover:bg-[#236B50]'
+                              ? 'bg-[#2c7353] border-[3px] border-[#114835] text-[#fff5d4] shadow-[0_4px_0_0_rgba(17,72,53,0.5)] cursor-pointer hover:bg-[#236B50]'
                               : 'bg-white border-2 border-[#c88b32]/60 text-[#c88b32]/50'
                           }`}
                         >
@@ -551,7 +574,7 @@ export function ChallengeScreen({
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between mb-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                     <p className="text-xs sm:text-sm font-extrabold text-[#654729]">
                       Pilih kepingan huruf di bawah untuk menyusun kata:
                     </p>
@@ -566,7 +589,7 @@ export function ChallengeScreen({
                       <RotateCcw className="w-3.5 h-3.5" /> Ulangi Susunan
                     </button>
                   </div>
-                  <div className="flex justify-center gap-2.5 flex-wrap">
+                  <div className="flex justify-center gap-2 sm:gap-2.5 flex-wrap">
                     {question.letters.map((letter, idx) => {
                       const used = placedIndices.includes(idx);
                       return (
@@ -578,7 +601,7 @@ export function ChallengeScreen({
                             SoundManager.letterPlace();
                             setPlacedIndices([...placedIndices, idx]);
                           }}
-                          className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl font-game font-black text-xl sm:text-2xl border-3 transition ${
+                          className={`w-11 h-11 sm:w-14 sm:h-14 rounded-xl font-game font-black text-lg sm:text-2xl border-[3px] transition ${
                             used
                               ? 'bg-[#e3e7d7] border-[#9eae97] text-[#8d9e88] cursor-not-allowed'
                               : 'bg-[#ffd35c] hover:bg-[#ffda73] border-[#a76020] text-[#744014] shadow-[0_4px_0_0_rgba(155,89,30,0.6)] cursor-pointer'
@@ -600,7 +623,7 @@ export function ChallengeScreen({
                   Pilih {question.requiredCount} kesalahan ({selectedIds.length}/
                   {question.requiredCount} dipilih):
                 </p>
-                <div className="grid sm:grid-cols-2 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
                   {question.options.map((opt) => {
                     const active = selectedIds.includes(opt.id);
                     return (
@@ -610,24 +633,24 @@ export function ChallengeScreen({
                         onClick={() =>
                           toggleMulti(selectedIds, setSelectedIds, opt.id, question.requiredCount)
                         }
-                        className={`relative text-left p-4 rounded-[20px] border-4 transition flex items-center gap-3 cursor-pointer overflow-hidden ${
+                        className={`relative text-left p-3.5 sm:p-4 rounded-[16px] sm:rounded-[20px] border-[3px] sm:border-4 transition flex items-center gap-3 cursor-pointer overflow-hidden ${
                           active
-                            ? 'bg-[#eaf8da] border-[#2c7353] shadow-[0_6px_0_0_rgba(44,115,83,0.6)]'
-                            : 'bg-[#fff0c3] hover:bg-[#fff6d6] border-[#a36b2d] shadow-[0_6px_0_0_rgba(115,71,29,0.6)]'
+                            ? 'bg-[#eaf8da] border-[#2c7353] shadow-[0_5px_0_0_rgba(44,115,83,0.6)]'
+                            : 'bg-[#fff0c3] hover:bg-[#fff6d6] border-[#a36b2d] shadow-[0_5px_0_0_rgba(115,71,29,0.6)]'
                         }`}
                       >
                         <span
                           aria-hidden="true"
-                          className={`block absolute top-[4px] left-[10px] right-[10px] h-[4px] rounded-[3px] ${
+                          className={`block absolute top-[3px] sm:top-[4px] left-[8px] sm:left-[10px] right-[8px] sm:right-[10px] h-[4px] rounded-[3px] ${
                             active ? 'bg-[#fcfff4]' : 'bg-[#fffbe9]'
                           }`}
                         />
                         {active ? (
-                          <CheckSquare className="w-6 h-6 text-[#2c7353] shrink-0" />
+                          <CheckSquare className="w-5 h-5 sm:w-6 sm:h-6 text-[#2c7353] shrink-0" />
                         ) : (
-                          <Square className="w-6 h-6 text-[#a36b2d]/60 shrink-0" />
+                          <Square className="w-5 h-5 sm:w-6 sm:h-6 text-[#a36b2d]/60 shrink-0" />
                         )}
-                        <span className="font-game font-extrabold text-sm sm:text-base text-[#654729]">
+                        <span className="font-game font-extrabold text-[14px] sm:text-base text-[#654729]">
                           {opt.text}
                         </span>
                       </button>
@@ -640,14 +663,14 @@ export function ChallengeScreen({
             {/* #9 & #15 Matching */}
             {(question.mechanic === 'matching' ||
               question.mechanic === 'matching_with_rationale') && (
-              <div className="space-y-4">
-                <div className="space-y-3">
+              <div className="space-y-3.5 sm:space-y-4">
+                <div className="space-y-2.5 sm:space-y-3">
                   {question.pairs.map((pair) => (
                     <div
                       key={pair.id}
-                      className="relative p-4 rounded-[18px] border-4 border-[#a36b2d] bg-[#fff0c3] shadow-[0_5px_0_0_rgba(115,71,29,0.5)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="relative p-3.5 sm:p-4 rounded-[16px] sm:rounded-[18px] border-[3px] sm:border-4 border-[#a36b2d] bg-[#fff0c3] shadow-[0_4px_0_0_rgba(115,71,29,0.5)] sm:shadow-[0_5px_0_0_rgba(115,71,29,0.5)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3"
                     >
-                      <p className="font-game font-extrabold text-sm sm:text-base text-[#654729]">
+                      <p className="font-game font-extrabold text-[14px] sm:text-base text-[#654729]">
                         {pair.left}
                       </p>
                       <select
@@ -656,7 +679,7 @@ export function ChallengeScreen({
                           SoundManager.select();
                           setMatches({ ...matches, [pair.id]: e.target.value });
                         }}
-                        className="rounded-xl border-3 border-[#32634c] bg-[#eaf8da] px-3.5 py-2 text-sm font-black text-[#27553f] focus:outline-none sm:w-60 shrink-0 cursor-pointer"
+                        className="w-full sm:w-60 rounded-xl border-[3px] border-[#32634c] bg-[#eaf8da] px-3 py-2 text-[14px] font-black text-[#27553f] focus:outline-none shrink-0 cursor-pointer"
                       >
                         <option value="">-- Pilih Prinsip Etik --</option>
                         {question.rightOptions.map((ro) => (
@@ -670,8 +693,8 @@ export function ChallengeScreen({
                 </div>
 
                 {question.mechanic === 'matching_with_rationale' && (
-                  <div className="bg-[#fff0c3] border-4 border-[#a36b2d] rounded-[20px] shadow-[0_6px_0_0_rgba(115,71,29,0.55)] p-5 space-y-2">
-                    <label className="block font-game font-black text-sm sm:text-base text-[#654729]">
+                  <div className="bg-[#fff0c3] border-[3px] sm:border-4 border-[#a36b2d] rounded-[18px] sm:rounded-[20px] shadow-[0_5px_0_0_rgba(115,71,29,0.55)] p-4 sm:p-5 space-y-2">
+                    <label className="block font-game font-black text-[14px] sm:text-base text-[#654729]">
                       {question.rationaleLabel}
                     </label>
                     <textarea
@@ -679,7 +702,7 @@ export function ChallengeScreen({
                       value={textInput}
                       onChange={(e) => setTextInput(e.target.value)}
                       placeholder={question.rationalePlaceholder}
-                      className="w-full rounded-xl border-3 border-[#c88b32] focus:border-[#2c7353] focus:outline-none p-3.5 text-sm font-bold text-[#573e26] bg-[#fffbe9]"
+                      className="w-full rounded-xl border-[3px] border-[#c88b32] focus:border-[#2c7353] focus:outline-none p-3 sm:p-3.5 text-[15px] sm:text-base font-bold text-[#573e26] bg-[#fffbe9]"
                     />
                   </div>
                 )}
@@ -688,12 +711,12 @@ export function ChallengeScreen({
 
             {/* #10 Structured Action */}
             {question.mechanic === 'structured_action' && (
-              <div className="space-y-5">
-                <div className="bg-[#fff0c3] border-4 border-[#a36b2d] rounded-[20px] shadow-[0_6px_0_0_rgba(115,71,29,0.55)] p-4 sm:p-5 space-y-3">
-                  <p className="font-game font-black text-sm sm:text-base text-[#654729]">
+              <div className="space-y-4 sm:space-y-5">
+                <div className="bg-[#fff0c3] border-[3px] sm:border-4 border-[#a36b2d] rounded-[18px] sm:rounded-[20px] shadow-[0_5px_0_0_rgba(115,71,29,0.55)] p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
+                  <p className="font-game font-black text-[14px] sm:text-base text-[#654729]">
                     {question.reasonsPrompt} ({reasonIds.length}/2)
                   </p>
-                  <div className="grid sm:grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {question.reasonOptions.map((opt) => {
                       const active = reasonIds.includes(opt.id);
                       return (
@@ -701,7 +724,7 @@ export function ChallengeScreen({
                           type="button"
                           key={opt.id}
                           onClick={() => toggleMulti(reasonIds, setReasonIds, opt.id, 2)}
-                          className={`text-left p-3.5 rounded-xl border-3 transition flex items-start gap-2.5 cursor-pointer ${
+                          className={`text-left p-3 sm:p-3.5 rounded-xl border-[3px] transition flex items-start gap-2.5 cursor-pointer ${
                             active
                               ? 'bg-[#eaf8da] border-[#2c7353] text-[#27553f]'
                               : 'bg-[#fffbe9] border-[#c88b32] text-[#654729] hover:bg-white'
@@ -712,7 +735,7 @@ export function ChallengeScreen({
                           ) : (
                             <Square className="w-4 h-4 text-[#a36b2d]/60 shrink-0 mt-0.5" />
                           )}
-                          <span className="font-game font-extrabold text-xs sm:text-sm">
+                          <span className="font-game font-extrabold text-[13px] sm:text-sm">
                             {opt.text}
                           </span>
                         </button>
@@ -721,11 +744,11 @@ export function ChallengeScreen({
                   </div>
                 </div>
 
-                <div className="bg-[#fff0c3] border-4 border-[#a36b2d] rounded-[20px] shadow-[0_6px_0_0_rgba(115,71,29,0.55)] p-4 sm:p-5 space-y-3">
-                  <p className="font-game font-black text-sm sm:text-base text-[#654729]">
+                <div className="bg-[#fff0c3] border-[3px] sm:border-4 border-[#a36b2d] rounded-[18px] sm:rounded-[20px] shadow-[0_5px_0_0_rgba(115,71,29,0.55)] p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
+                  <p className="font-game font-black text-[14px] sm:text-base text-[#654729]">
                     {question.actionsPrompt} ({actionIds.length}/3)
                   </p>
-                  <div className="grid sm:grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {question.actionOptions.map((opt) => {
                       const active = actionIds.includes(opt.id);
                       return (
@@ -733,7 +756,7 @@ export function ChallengeScreen({
                           type="button"
                           key={opt.id}
                           onClick={() => toggleMulti(actionIds, setActionIds, opt.id, 3)}
-                          className={`text-left p-3.5 rounded-xl border-3 transition flex items-start gap-2.5 cursor-pointer ${
+                          className={`text-left p-3 sm:p-3.5 rounded-xl border-[3px] transition flex items-start gap-2.5 cursor-pointer ${
                             active
                               ? 'bg-[#eaf8da] border-[#2c7353] text-[#27553f]'
                               : 'bg-[#fffbe9] border-[#c88b32] text-[#654729] hover:bg-white'
@@ -744,7 +767,7 @@ export function ChallengeScreen({
                           ) : (
                             <Square className="w-4 h-4 text-[#a36b2d]/60 shrink-0 mt-0.5" />
                           )}
-                          <span className="font-game font-extrabold text-xs sm:text-sm">
+                          <span className="font-game font-extrabold text-[13px] sm:text-sm">
                             {opt.text}
                           </span>
                         </button>
@@ -758,9 +781,9 @@ export function ChallengeScreen({
             {/* #11 & #13 Priority / Decision + Analysis */}
             {(question.mechanic === 'priority_analysis' ||
               question.mechanic === 'decision_with_analysis') && (
-              <div className="space-y-4">
-                <div className="bg-[#fff0c3] border-4 border-[#a36b2d] rounded-[20px] shadow-[0_6px_0_0_rgba(115,71,29,0.55)] p-4 sm:p-5 space-y-2.5">
-                  <p className="font-game font-black text-sm sm:text-base text-[#654729]">
+              <div className="space-y-3.5 sm:space-y-4">
+                <div className="bg-[#fff0c3] border-[3px] sm:border-4 border-[#a36b2d] rounded-[18px] sm:rounded-[20px] shadow-[0_5px_0_0_rgba(115,71,29,0.55)] p-3.5 sm:p-5 space-y-2.5">
+                  <p className="font-game font-black text-[14px] sm:text-base text-[#654729]">
                     {question.selectionLabel}
                   </p>
                   <div className="grid gap-2.5">
@@ -774,7 +797,7 @@ export function ChallengeScreen({
                             SoundManager.select();
                             setSelectedId(opt.id);
                           }}
-                          className={`text-left p-3.5 rounded-xl border-3 font-game font-extrabold text-sm transition cursor-pointer ${
+                          className={`text-left p-3 sm:p-3.5 rounded-xl border-[3px] font-game font-extrabold text-[13px] sm:text-sm transition cursor-pointer ${
                             active
                               ? 'bg-[#eaf8da] border-[#2c7353] text-[#27553f]'
                               : 'bg-[#fffbe9] border-[#c88b32] text-[#654729] hover:bg-white'
@@ -787,8 +810,8 @@ export function ChallengeScreen({
                   </div>
                 </div>
 
-                <div className="bg-[#fff0c3] border-4 border-[#a36b2d] rounded-[20px] shadow-[0_6px_0_0_rgba(115,71,29,0.55)] p-4 sm:p-5 space-y-2">
-                  <label className="block font-game font-black text-sm sm:text-base text-[#654729]">
+                <div className="bg-[#fff0c3] border-[3px] sm:border-4 border-[#a36b2d] rounded-[18px] sm:rounded-[20px] shadow-[0_5px_0_0_rgba(115,71,29,0.55)] p-3.5 sm:p-5 space-y-2">
+                  <label className="block font-game font-black text-[14px] sm:text-base text-[#654729]">
                     {question.analysisLabel}
                   </label>
                   <textarea
@@ -796,7 +819,7 @@ export function ChallengeScreen({
                     value={textInput}
                     onChange={(e) => setTextInput(e.target.value)}
                     placeholder={question.analysisPlaceholder}
-                    className="w-full rounded-xl border-3 border-[#c88b32] focus:border-[#2c7353] focus:outline-none p-3.5 text-sm font-bold text-[#573e26] bg-[#fffbe9]"
+                    className="w-full rounded-xl border-[3px] border-[#c88b32] focus:border-[#2c7353] focus:outline-none p-3 sm:p-3.5 text-[15px] sm:text-base font-bold text-[#573e26] bg-[#fffbe9]"
                   />
                 </div>
               </div>
@@ -804,8 +827,8 @@ export function ChallengeScreen({
 
             {/* #12, #17, #18 Case Analysis */}
             {question.mechanic === 'case_analysis' && (
-              <div className="bg-[#fff0c3] border-4 border-[#a36b2d] rounded-[20px] shadow-[0_6px_0_0_rgba(115,71,29,0.55)] p-5 space-y-2">
-                <label className="block font-game font-black text-sm sm:text-base text-[#654729]">
+              <div className="bg-[#fff0c3] border-[3px] sm:border-4 border-[#a36b2d] rounded-[18px] sm:rounded-[20px] shadow-[0_5px_0_0_rgba(115,71,29,0.55)] p-4 sm:p-5 space-y-2">
+                <label className="block font-game font-black text-[14px] sm:text-base text-[#654729]">
                   Analisis Keputusan & Prinsip Etik:
                 </label>
                 <textarea
@@ -813,20 +836,20 @@ export function ChallengeScreen({
                   value={textInput}
                   onChange={(e) => setTextInput(e.target.value)}
                   placeholder={question.analysisPlaceholder}
-                  className="w-full rounded-xl border-3 border-[#c88b32] focus:border-[#2c7353] focus:outline-none p-4 text-sm font-bold text-[#573e26] bg-[#fffbe9]"
+                  className="w-full rounded-xl border-[3px] border-[#c88b32] focus:border-[#2c7353] focus:outline-none p-3.5 sm:p-4 text-[15px] sm:text-base font-bold text-[#573e26] bg-[#fffbe9]"
                 />
               </div>
             )}
 
             {/* #14 Three-Step Analysis */}
             {question.mechanic === 'three_step_analysis' && (
-              <div className="space-y-3.5">
+              <div className="space-y-3 sm:space-y-3.5">
                 {question.stepLabels.map((lbl, idx) => (
                   <div
                     key={idx}
-                    className="bg-[#fff0c3] border-4 border-[#a36b2d] rounded-[18px] shadow-[0_5px_0_0_rgba(115,71,29,0.5)] p-4 space-y-2"
+                    className="bg-[#fff0c3] border-[3px] sm:border-4 border-[#a36b2d] rounded-[16px] sm:rounded-[18px] shadow-[0_4px_0_0_rgba(115,71,29,0.5)] p-3.5 sm:p-4 space-y-2"
                   >
-                    <label className="block font-game font-black text-sm sm:text-base text-[#654729]">
+                    <label className="block font-game font-black text-[14px] sm:text-base text-[#654729]">
                       {lbl}
                     </label>
                     <textarea
@@ -838,7 +861,7 @@ export function ChallengeScreen({
                         setSteps(next);
                       }}
                       placeholder={question.stepPlaceholders[idx]}
-                      className="w-full rounded-xl border-3 border-[#c88b32] focus:border-[#2c7353] focus:outline-none p-3 text-sm font-bold text-[#573e26] bg-[#fffbe9]"
+                      className="w-full rounded-xl border-[3px] border-[#c88b32] focus:border-[#2c7353] focus:outline-none p-3 text-[15px] sm:text-base font-bold text-[#573e26] bg-[#fffbe9]"
                     />
                   </div>
                 ))}
@@ -848,19 +871,19 @@ export function ChallengeScreen({
             {/* #16, #19 Multi-Prompt & #20 Final Boss */}
             {(question.mechanic === 'multi_prompt_analysis' ||
               question.mechanic === 'final_boss') && (
-              <div className="space-y-3.5">
+              <div className="space-y-3 sm:space-y-3.5">
                 {question.subQuestions.map((sq) => (
                   <div
                     key={sq.id}
-                    className={`rounded-[18px] p-4 border-4 space-y-2 ${
+                    className={`rounded-[16px] sm:rounded-[18px] p-3.5 sm:p-4 border-[3px] sm:border-4 space-y-2 ${
                       isFinalBoss
-                        ? 'bg-[#1D303A] border-[#E9B949] shadow-[0_5px_0_0_rgba(155,89,30,0.45)]'
-                        : 'bg-[#fff0c3] border-[#a36b2d] shadow-[0_5px_0_0_rgba(115,71,29,0.5)]'
+                        ? 'bg-[#1D303A] border-[#E9B949] shadow-[0_4px_0_0_rgba(155,89,30,0.45)]'
+                        : 'bg-[#fff0c3] border-[#a36b2d] shadow-[0_4px_0_0_rgba(115,71,29,0.5)]'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <label
-                        className={`font-game text-sm sm:text-base font-black ${
+                        className={`font-game text-[14px] sm:text-base font-black ${
                           isFinalBoss ? 'text-[#ffd35c]' : 'text-[#654729]'
                         }`}
                       >
@@ -883,7 +906,7 @@ export function ChallengeScreen({
                         setSubAnswers({ ...subAnswers, [sq.id]: e.target.value })
                       }
                       placeholder={sq.placeholder}
-                      className={`w-full rounded-xl border-3 p-3 text-sm font-bold focus:outline-none ${
+                      className={`w-full rounded-xl border-[3px] p-3 text-[15px] sm:text-base font-bold focus:outline-none ${
                         isFinalBoss
                           ? 'bg-[#263E4A] border-[#E9B949]/60 text-white placeholder:text-white/45 focus:border-[#ffd35c]'
                           : 'bg-[#fffbe9] border-[#c88b32] text-[#573e26] focus:border-[#2c7353]'
@@ -894,10 +917,10 @@ export function ChallengeScreen({
               </div>
             )}
 
-            {/* Submit Button & Bottom Encouragement Ribbon */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
-              <div className="w-full sm:flex-1 bg-[#275d43] border-2 border-[#173f2e] rounded-[12px] px-4 py-2.5 text-center sm:text-left">
-                <p className="font-game font-extrabold text-[#fffbe8] text-xs sm:text-[16px]">
+            {/* Submit Button & Bottom Encouragement Ribbon (Button first on mobile) */}
+            <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 sm:gap-4 pt-1">
+              <div className="w-full sm:flex-1 bg-[#275d43] border-2 border-[#173f2e] rounded-[12px] px-3.5 sm:px-4 py-2 sm:py-2.5 text-center sm:text-left">
+                <p className="font-game font-extrabold text-[#fffbe8] text-[12px] sm:text-[16px] leading-snug">
                   {getBottomHint(question)}
                 </p>
               </div>
@@ -905,10 +928,10 @@ export function ChallengeScreen({
               <button
                 type="submit"
                 disabled={!canSubmit()}
-                className={`relative w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-7 py-3.5 rounded-[18px] border-4 font-game font-black text-base sm:text-lg transition overflow-hidden ${
+                className={`relative w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-[16px] sm:rounded-[18px] border-[3px] sm:border-4 font-game font-black text-[15px] sm:text-lg transition overflow-hidden ${
                   !canSubmit()
                     ? 'bg-[#e3e7d7] border-[#9eae97] text-[#73836d] cursor-not-allowed'
-                    : 'bg-[#ffd35c] hover:bg-[#ffda73] active:translate-y-[2px] border-[#a76020] shadow-[0_7px_0_0_rgba(155,89,30,0.65)] text-[#744014] cursor-pointer'
+                    : 'bg-[#ffd35c] hover:bg-[#ffda73] active:translate-y-[2px] border-[#a76020] shadow-[0_5px_0_0_rgba(155,89,30,0.65)] sm:shadow-[0_7px_0_0_rgba(155,89,30,0.65)] text-[#744014] cursor-pointer'
                 }`}
               >
                 {canSubmit() && (

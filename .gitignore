@@ -8,6 +8,7 @@ node_modules/
 dist/
 dist-ssr/
 .vite/
+.vercel/
 *.local
 
 # Environment variables & sensitive credentials
@@ -45,6 +46,7 @@ Thumbs.db
 dist/
 dist-ssr/
 .vite/
+.vercel/
 *.local
 
 # Environment variables & sensitive credentials

@@ -6,6 +6,11 @@
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
+  html, body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #F6F3EA;
@@ -23,12 +28,19 @@
 
 .jejak-title-stroke {
   color: #fff3ca;
-  -webkit-text-stroke: 8px #5e3820;
+  -webkit-text-stroke: 6px #5e3820;
   paint-order: stroke fill;
-  text-shadow: 0 7px 0 rgba(97, 59, 36, 0.7);
+  text-shadow: 0 5px 0 rgba(97, 59, 36, 0.7);
 }
 
 @media (min-width: 640px) {
+  .jejak-title-stroke {
+    -webkit-text-stroke: 10px #5e3820;
+    text-shadow: 0 8px 0 rgba(97, 59, 36, 0.72);
+  }
+}
+
+@media (min-width: 1024px) {
   .jejak-title-stroke {
     -webkit-text-stroke: 12px #5e3820;
     text-shadow: 0 10px 0 rgba(97, 59, 36, 0.72);

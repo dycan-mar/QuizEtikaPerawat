@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { LEVELS } from './data/levels';
 import { QUESTIONS, getQuestionById } from './data/questions';
 import { evaluateAnswer } from './utils/evaluator';
-import { TopHud } from './components/TopHud';
 import { OpeningScreen } from './components/OpeningScreen';
 import { MissionBriefing } from './components/MissionBriefing';
 import { HospitalEnvironment } from './components/HospitalEnvironment';
@@ -190,23 +189,6 @@ export default function App() {
       className="min-h-screen bg-[#F6F3EA]"
       onPointerDown={() => SoundManager.resume()}
     >
-      {screen !== 'opening' && screen !== 'briefing' && screen !== 'map' && screen !== 'challenge' && screen !== 'feedback' && (
-        <TopHud
-          totalScore={totalScore}
-          completedCount={progress.completedQuestions.length}
-          totalQuestions={QUESTIONS.length}
-          badgesCount={progress.unlockedBadges.length}
-          isMuted={isMuted}
-          onToggleMute={handleToggleMute}
-          onGoToMap={() => {
-            SoundManager.pageTransition();
-            setScreen('map');
-          }}
-          onResetGame={handleResetConfirm}
-          showMapButton={screen !== 'map'}
-        />
-      )}
-
       {screen === 'opening' && (
         <OpeningScreen
           hasSavedProgress={progress.completedQuestions.length > 0}
@@ -294,7 +276,18 @@ export default function App() {
       {screen === 'levelComplete' && justCompletedLevel && (
         <LevelCompletion
           completedLevel={justCompletedLevel}
+          totalScore={totalScore}
+          isMuted={isMuted}
+          onToggleMute={handleToggleMute}
           onContinue={handleContinueAfterLevelComplete}
+          onBackToMap={() => {
+            SoundManager.pageTransition();
+            setScreen('map');
+          }}
+          onBackToHome={() => {
+            SoundManager.pageTransition();
+            setScreen('opening');
+          }}
         />
       )}
 
@@ -303,10 +296,16 @@ export default function App() {
           totalScore={totalScore}
           unlockedBadges={progress.unlockedBadges}
           completedQuestions={progress.completedQuestions}
+          isMuted={isMuted}
+          onToggleMute={handleToggleMute}
           onReplay={handleStartFresh}
           onGoHome={() => {
             SoundManager.pageTransition();
             setScreen('opening');
+          }}
+          onBackToMap={() => {
+            SoundManager.pageTransition();
+            setScreen('map');
           }}
         />
       )}

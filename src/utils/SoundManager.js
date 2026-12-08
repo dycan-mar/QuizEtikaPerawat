@@ -139,6 +139,14 @@ export const SoundManager = {
     });
   },
 
+  victoryFanfare() {
+    play('/audio/feedback/victory-fanfare.mp3', () => {
+      [523, 659, 784, 1047, 1319, 1568].forEach((freq, i) => {
+        setTimeout(() => playTone({ freq, duration: 0.35, type: 'triangle', volume: 0.32, decay: 0.25 }), i * 110);
+      });
+    });
+  },
+
   badge() {
     play('/audio/feedback/badge.wav', () => {
       [523, 587, 659, 784, 1047].forEach((f, i) => {

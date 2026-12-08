@@ -29,27 +29,18 @@ Dokumen ini mencatat seluruh sumber aset visual, ikon medis, efek suara, tipogra
   - `referral.svg`
   - `stethoscope.svg`
 
-## 2. Efek Suara Antarmuka & Umpan Balik (WAV)
+## 2. Efek Suara Antarmuka & Umpan Balik (WAV & MP3)
 
-- **Nama Paket**: The Essential Retro Video Game Sound Effects Collection [512 sounds]
-- **Sumber**: https://opengameart.org/content/512-sound-effects-8-bit-style
-- **Pembuat**: Juhani Junkala
-- **Lisensi**: CC0 1.0 Universal (Public Domain)
-- **Lokasi**: `public/audio/` (13 file WAV, disertai fallback Web Audio API sintetis pada `src/utils/SoundManager.js`)
-- **Daftar File**:
-  - `public/audio/interaction/click.wav`
-  - `public/audio/interaction/clue-collect.wav`
-  - `public/audio/interaction/hover.wav`
-  - `public/audio/interaction/letter-place.wav`
-  - `public/audio/interaction/object-click.wav`
-  - `public/audio/interaction/page-transition.wav`
-  - `public/audio/interaction/select.wav`
-  - `public/audio/interaction/unlock.wav`
-  - `public/audio/feedback/badge.wav`
-  - `public/audio/feedback/correct.wav`
-  - `public/audio/feedback/level-complete.wav`
-  - `public/audio/feedback/partial.wav`
-  - `public/audio/feedback/wrong.wav`
+- **Paket Suara Interaksi & Umpan Balik Dasar**: The Essential Retro Video Game Sound Effects Collection [512 sounds]
+  - **Sumber**: https://opengameart.org/content/512-sound-effects-8-bit-style
+  - **Pembuat**: Juhani Junkala
+  - **Lisensi**: CC0 1.0 Universal (Public Domain)
+  - **Lokasi**: `public/audio/interaction/` & `public/audio/feedback/` (`correct.wav`, `partial.wav`, `wrong.wav`)
+- **Efek Suara Kemenangan & Lencana Baru**:
+  - **Cute Mission Complete** (`public/audio/feedback/level-complete.wav`) — https://opengameart.org/content/cute-mission-complete (Lisensi: CC0)
+  - **Victory** (`public/audio/feedback/victory-fanfare.mp3`) — https://opengameart.org/content/victory-6 (Lisensi: CC0)
+  - **Bell dings/chimes** (`public/audio/feedback/badge.wav`) — https://opengameart.org/content/bell-dingschimes (Lisensi: CC0)
+- **Fallback Offline**: Web Audio API sintetis pada `src/utils/SoundManager.js`
 
 ## 3. Ilustrasi Maskot Resmi
 
@@ -67,7 +58,6 @@ Dokumen ini mencatat seluruh sumber aset visual, ikon medis, efek suara, tipogra
 
 ## 5. Ilustrasi & Efek Visual (Komponen Kustom)
 
-- `src/components/HospitalIllustration.jsx` — Eksterior rumah sakit (`HospitalExteriorScene`) pada layar hasil akhir
 - `src/components/HospitalEnvironment.jsx` — Denah lantai interaktif 5 ruangan Rumah Sakit Sejahtera
 - `src/components/InteractiveRoomScene.jsx` — Objek interaktif ruangan berbasis Health Icons CC0
 - `src/components/EffectsOverlay.jsx` — Efek partikel bintang keberhasilan

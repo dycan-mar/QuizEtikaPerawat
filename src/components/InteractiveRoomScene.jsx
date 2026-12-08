@@ -182,7 +182,7 @@ export function InteractiveRoomScene({
   const isDark = Boolean(theme.dark);
 
   return (
-    <div className={`rounded-2xl border p-4 sm:p-5 space-y-4 ${theme.bg} ${theme.border}`}>
+    <div className={`rounded-2xl border p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 ${theme.bg} ${theme.border}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span
@@ -195,7 +195,7 @@ export function InteractiveRoomScene({
             <Sparkles className="w-3 h-3" />
             <span>{theme.badge}</span>
           </span>
-          <p className={`text-xs mt-1.5 ${isDark ? 'text-[#F6F3EA]/80' : 'text-[#263E4A]/75'}`}>
+          <p className={`text-xs sm:text-sm mt-1.5 ${isDark ? 'text-[#F6F3EA]/80' : 'text-[#263E4A]/75'}`}>
             {theme.subtitle}
           </p>
         </div>
@@ -203,12 +203,12 @@ export function InteractiveRoomScene({
 
       {/* Interactive Clickable Hospital Objects */}
       <div
-        className={`grid gap-3 ${
+        className={`grid gap-2.5 sm:gap-3 ${
           objects.length === 1
             ? 'grid-cols-1'
             : objects.length === 4
-            ? 'grid-cols-2 lg:grid-cols-4'
-            : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5'
+            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+            : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5'
         }`}
       >
         {objects.map((obj) => {
@@ -228,7 +228,7 @@ export function InteractiveRoomScene({
                 SoundManager.objectClick();
                 onSelectQuestion(obj.qId);
               }}
-              className={`group relative text-left rounded-xl border p-3.5 transition-all duration-200 flex flex-col justify-between gap-3 ${
+              className={`group relative text-left rounded-xl border p-3 sm:p-3.5 transition-all duration-200 flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-3 ${
                 !canOpen
                   ? isDark
                     ? 'bg-[#1D303A]/60 border-white/10 opacity-50 cursor-not-allowed'
@@ -242,9 +242,9 @@ export function InteractiveRoomScene({
                   : 'bg-white border-[#D4DDD7] hover:border-[#39A879] shadow-xs cursor-pointer hover:-translate-y-0.5 hover:shadow-sm'
               }`}
             >
-              <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center sm:items-start justify-between gap-2 shrink-0 sm:shrink">
                 <div
-                  className={`w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-200 ${
+                  className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center transition-transform duration-200 ${
                     canOpen ? 'group-hover:scale-105' : ''
                   } ${
                     !canOpen
@@ -258,35 +258,37 @@ export function InteractiveRoomScene({
                       : 'bg-[#F6F3EA] text-[#236B50] border border-[#E8ECE9]'
                   }`}
                 >
-                  <MedicalIcon name={obj.icon} className="w-8 h-8" />
+                  <MedicalIcon name={obj.icon} className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
 
-                {done ? (
-                  <span className="w-6 h-6 rounded-full bg-[#39A879] text-white flex items-center justify-center shrink-0">
-                    <Check className="w-3.5 h-3.5" />
-                  </span>
-                ) : !canOpen ? (
-                  <span
-                    className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
-                      isDark ? 'bg-white/10 text-white/50' : 'bg-[#E8ECE9] text-[#263E4A]/50'
-                    }`}
-                  >
-                    <Lock className="w-3.5 h-3.5" />
-                  </span>
-                ) : (
-                  <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                      isDark
-                        ? 'bg-[#E9B949] text-[#263E4A]'
-                        : 'bg-[#FDF7E7] text-[#263E4A] border border-[#E9B949]/60'
-                    }`}
-                  >
-                    #{obj.qId}
-                  </span>
-                )}
+                <div className="hidden sm:block">
+                  {done ? (
+                    <span className="w-6 h-6 rounded-full bg-[#39A879] text-white flex items-center justify-center shrink-0">
+                      <Check className="w-3.5 h-3.5" />
+                    </span>
+                  ) : !canOpen ? (
+                    <span
+                      className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
+                        isDark ? 'bg-white/10 text-white/50' : 'bg-[#E8ECE9] text-[#263E4A]/50'
+                      }`}
+                    >
+                      <Lock className="w-3.5 h-3.5" />
+                    </span>
+                  ) : (
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                        isDark
+                          ? 'bg-[#E9B949] text-[#263E4A]'
+                          : 'bg-[#FDF7E7] text-[#263E4A] border border-[#E9B949]/60'
+                      }`}
+                    >
+                      #{obj.qId}
+                    </span>
+                  )}
+                </div>
               </div>
 
-              <div className="space-y-0.5">
+              <div className="flex-1 sm:flex-none min-w-0 space-y-0.5">
                 <p
                   className={`font-display font-bold text-sm leading-snug ${
                     isDark ? 'text-white' : 'text-[#263E4A]'
@@ -295,7 +297,7 @@ export function InteractiveRoomScene({
                   {obj.label}
                 </p>
                 <p
-                  className={`text-[11px] leading-snug ${
+                  className={`text-xs sm:text-[11px] leading-snug ${
                     isDark ? 'text-[#F6F3EA]/75' : 'text-[#263E4A]/70'
                   }`}
                 >
@@ -303,7 +305,7 @@ export function InteractiveRoomScene({
                 </p>
                 {q && (
                   <p
-                    className={`text-[10px] font-semibold pt-1 ${
+                    className={`text-[11px] sm:text-[10px] font-semibold pt-0.5 sm:pt-1 ${
                       done
                         ? 'text-[#39A879]'
                         : isDark
@@ -313,6 +315,32 @@ export function InteractiveRoomScene({
                   >
                     {done ? 'Selesai Diperiksa' : canOpen ? 'Klik untuk Periksa' : 'Selesaikan objek sebelumnya'}
                   </p>
+                )}
+              </div>
+
+              <div className="sm:hidden shrink-0">
+                {done ? (
+                  <span className="w-6 h-6 rounded-full bg-[#39A879] text-white flex items-center justify-center">
+                    <Check className="w-3.5 h-3.5" />
+                  </span>
+                ) : !canOpen ? (
+                  <span
+                    className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                      isDark ? 'bg-white/10 text-white/50' : 'bg-[#E8ECE9] text-[#263E4A]/50'
+                    }`}
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                  </span>
+                ) : (
+                  <span
+                    className={`text-[11px] font-bold px-2 py-0.5 rounded ${
+                      isDark
+                        ? 'bg-[#E9B949] text-[#263E4A]'
+                        : 'bg-[#FDF7E7] text-[#263E4A] border border-[#E9B949]/60'
+                    }`}
+                  >
+                    #{obj.qId}
+                  </span>
                 )}
               </div>
             </button>
