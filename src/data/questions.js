@@ -14,7 +14,7 @@ export const QUESTIONS = [
     principles: ['Confidentiality'],
     clue: 'Ingat istilah dalam bahasa Indonesia atau Inggris yang berarti menjaga rahasia informasi medis pasien.',
     wordHint: '11 huruf (Indonesia) / 15 huruf (Inggris)',
-    quickChips: ['Kerahasiaan', 'Autonomy', 'Veracity', 'Justice'],
+    quickChips: ['confidentiality', 'Autonomy', 'Veracity', 'Justice'],
     acceptedAnswers: [
       'kerahasiaan',
       'confidentiality',
